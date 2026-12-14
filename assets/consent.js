@@ -2,10 +2,10 @@
  * Studio Di Rienzo: consenso cookie, analytics, newsletter e spazi sponsor.
  *
  * Tutto si accende da qui, compilando SDR_CONFIG:
- *   - ga4Id: l'ID di Google Analytics 4 (es. "G-XXXXXXX"). Finché è vuoto,
+ *   - ga4Id: l'ID di misurazione di Google Analytics 4 (es. "G-XXXXXXX"). Finché è vuoto,
  *     il sito non usa cookie di profilazione né analytics e il banner non compare.
- *   - newsletterAction: l'URL del modulo di iscrizione fornito dal servizio
- *     scelto (es. Brevo). Finché è vuoto, il modulo mostra "iscrizioni in arrivo".
+ *   - newsletterAction: l'URL del modulo di iscrizione Brevo (in Brevo: Contatti >
+ *     Moduli > il modulo > Condividi > "Copia URL", del tipo https://xxxx.sibforms.com/serve/...). Finché è vuoto, il modulo mostra "iscrizioni in arrivo".
  *   - sponsors: elenco degli spazi sponsor attivi, per nome dello spazio.
  *
  * Gli analytics vengono caricati SOLO dopo il consenso esplicito del visitatore,
@@ -93,7 +93,13 @@ window.SDR_CONFIG = {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', cfg.ga4Id, { anonymize_ip: true });
+    // GA4 non registra gli indirizzi IP; disattivo anche i segnali pubblicitari di Google
+    // e limito la durata dei cookie a 13 mesi, come indicato nell'informativa.
+    window.gtag('config', cfg.ga4Id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: 60 * 60 * 24 * 395
+    });
   }
   function clearAnalyticsCookies() {
     document.cookie.split(';').forEach(function (c) {
@@ -147,9 +153,11 @@ window.SDR_CONFIG = {
       if (box && !box.checked) { msg.textContent = T.need; return; }
       var email = form.querySelector('input[type=email]').value;
       if (!cfg.newsletterAction) { msg.textContent = T.soon; form.reset(); return; }
-      var data = new FormData();
+      // Campi del modulo Brevo: EMAIL, OPT_IN, email_address_check (trappola anti-spam vuota), locale.
+      var data = new URLSearchParams();
       data.append(cfg.newsletterEmailField, email);
       data.append('OPT_IN', '1');
+      data.append('email_address_check', '');
       data.append('locale', lang);
       fetch(cfg.newsletterAction, { method: 'POST', body: data, mode: 'no-cors' })
         .then(function () { msg.textContent = T.ok; form.reset(); })
