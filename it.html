@@ -144,7 +144,12 @@
     footer .wrap { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     footer a { color: #9fcbef; text-decoration: none; }
     .todo { background: #fff3c4; color: #6b5200; padding: 0 0.3rem; border-radius: 3px; }
+    .insight-teaser { background: white; border-radius: 12px; border: 1px solid var(--line); padding: 1.8rem; display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .insight-teaser h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--navy); margin: 0.2rem 0 0.4rem; }
+    .insight-teaser p { margin: 0; max-width: 640px; }
+    .insight-teaser .cta { margin-top: 0; }
   </style>
+  <script src="assets/consent.js" defer></script>
 </head>
 <body>
 
@@ -155,6 +160,7 @@
         <li class="hide-m"><a href="#attivita">Attività</a></li>
         <li class="hide-m"><a href="#progetti">Progetti</a></li>
         <li class="hide-m"><a href="#metodo">Metodo</a></li>
+        <li class="hide-m"><a href="insights/it.html">Insights</a></li>
         <li class="hide-m"><a href="#contatti">Contatti</a></li>
         <li class="lang"><a href="/">EN</a> <a href="/it.html" class="active">IT</a></li>
       </ul>
@@ -357,6 +363,18 @@
     </div>
   </section>
 
+  <section id="insights">
+    <p class="eyebrow">Insights</p>
+    <h2>Numeri per decidere</h2>
+    <div class="insight-teaser">
+      <div>
+        <h3>Governare con i numeri: il cruscotto di controllo come vantaggio competitivo</h3>
+        <p>Il primo capitolo di una serie sui cruscotti di controllo: che cosa cambia, concretamente, per l’azienda che ne adotta uno.</p>
+      </div>
+      <a href="insights/it.html" class="cta">Vai agli Insights</a>
+    </div>
+  </section>
+
   <section id="contatti">
     <div class="contact-box">
       <div>
@@ -375,7 +393,10 @@
         <p>&copy; 2026 Dott. Pier Francesco Di Rienzo · Studio Di Rienzo</p>
         <p>P.IVA IT03654820541 · Iscritto all’Ordine dei Dottori Commercialisti e degli Esperti Contabili di Perugia al n. 535 · Iscritto al Registro dei Revisori Legali al n. 86147</p>
       </div>
-      <div><a href="mailto:pf@studiodirienzo.it">pf@studiodirienzo.it</a></div>
+      <div>
+        <p><a href="mailto:pf@studiodirienzo.it">pf@studiodirienzo.it</a></p>
+        <p><a href="privacy.html">Privacy e cookie</a> · <a href="#" class="js-cookie-prefs">Preferenze cookie</a></p>
+      </div>
     </div>
   </footer>
 

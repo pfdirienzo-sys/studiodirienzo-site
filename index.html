@@ -144,7 +144,12 @@
     footer .wrap { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     footer a { color: #9fcbef; text-decoration: none; }
     .todo { background: #fff3c4; color: #6b5200; padding: 0 0.3rem; border-radius: 3px; }
+    .insight-teaser { background: white; border-radius: 12px; border: 1px solid var(--line); padding: 1.8rem; display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .insight-teaser h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--navy); margin: 0.2rem 0 0.4rem; }
+    .insight-teaser p { margin: 0; max-width: 640px; }
+    .insight-teaser .cta { margin-top: 0; }
   </style>
+  <script src="assets/consent.js" defer></script>
 </head>
 <body>
 
@@ -155,8 +160,9 @@
         <li class="hide-m"><a href="#services">Services</a></li>
         <li class="hide-m"><a href="#projects">Projects</a></li>
         <li class="hide-m"><a href="#method">Method</a></li>
+        <li class="hide-m"><a href="insights/index.html">Insights</a></li>
         <li class="hide-m"><a href="#contact">Contact</a></li>
-        <li class="lang"><a href="/" class="active">EN</a> <a href="/it.html">IT</a></li>
+        <li class="lang"><a href="/" class="active">EN</a> <a href="it.html">IT</a></li>
       </ul>
     </div>
   </nav>
@@ -357,6 +363,18 @@
     </div>
   </section>
 
+  <section id="insights">
+    <p class="eyebrow">Insights</p>
+    <h2>Numbers for decisions</h2>
+    <div class="insight-teaser">
+      <div>
+        <h3>Running a company by the numbers: the management dashboard as a competitive edge</h3>
+        <p>The first article of a series on management dashboards: what actually changes for a business that adopts one. In Italian.</p>
+      </div>
+      <a href="insights/index.html" class="cta">Read Insights</a>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="contact-box">
       <div>
@@ -375,7 +393,10 @@
         <p>&copy; 2026 Pier Francesco Di Rienzo · Studio Di Rienzo</p>
         <p>VAT no. IT03654820541 · Registered with the Order of Chartered Accountants (ODCEC) of Perugia, no. 535 · Registered Statutory Auditor, no. 86147</p>
       </div>
-      <div><a href="mailto:pf@studiodirienzo.it">pf@studiodirienzo.it</a></div>
+      <div>
+        <p><a href="mailto:pf@studiodirienzo.it">pf@studiodirienzo.it</a></p>
+        <p><a href="privacy.html">Privacy and cookies</a> · <a href="#" class="js-cookie-prefs">Cookie preferences</a></p>
+      </div>
     </div>
   </footer>
 
