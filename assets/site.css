@@ -114,3 +114,8 @@ footer { background: #16212d; color: rgba(255,255,255,0.75); padding: 2rem 1.5re
 footer .wrap { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 footer a { color: #9fcbef; text-decoration: none; }
 footer button.linklike { background: none; border: 0; color: #9fcbef; font: inherit; cursor: pointer; padding: 0; }
+
+/* Rinvio all'altra lingua nella testata dell'articolo */
+.other-lang { margin: 0.8rem 0 0; font-size: 0.9rem; }
+.other-lang a { color: #9fcbef; text-decoration: none; border: 1px solid rgba(159,203,239,0.5); padding: 0.2rem 0.7rem; border-radius: 4px; }
+.other-lang a:hover { color: white; border-color: white; }
