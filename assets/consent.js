@@ -14,7 +14,7 @@
  */
 window.SDR_CONFIG = {
   ga4Id: '',
-  newsletterAction: '',
+  newsletterAction: 'https://e2afa678.sibforms.com/serve/MUIFAMuvw5n4Yi4jJvKrQvtekyEuPLVlX0ncbIoZSpWNrtwlCdSxMaOl7Rs3c1TSTL5BMvkT-4PlbTCnbXNxW1cDBHIt7z84Lx2bHg-2YHLFfHJ5w6fgCQNSpwavToisqHvBVos9yomOzDmp20EATsH-cN7ldOkdWMLQPI2OIdgiCw1YUwGzM02IUeVbU5NNqabWDh8jFHizPqNAyw==',
   newsletterEmailField: 'EMAIL',
   sponsors: {
     // 'article-mid': { name: 'Nome sponsor', url: 'https://…', text: 'Breve messaggio' }
@@ -153,10 +153,9 @@ window.SDR_CONFIG = {
       if (box && !box.checked) { msg.textContent = T.need; return; }
       var email = form.querySelector('input[type=email]').value;
       if (!cfg.newsletterAction) { msg.textContent = T.soon; form.reset(); return; }
-      // Campi del modulo Brevo: EMAIL, OPT_IN, email_address_check (trappola anti-spam vuota), locale.
+      // Campi del modulo Brevo: EMAIL, email_address_check (trappola anti-spam vuota), locale.
       var data = new URLSearchParams();
       data.append(cfg.newsletterEmailField, email);
-      data.append('OPT_IN', '1');
       data.append('email_address_check', '');
       data.append('locale', lang);
       fetch(cfg.newsletterAction, { method: 'POST', body: data, mode: 'no-cors' })
