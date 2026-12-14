@@ -13,7 +13,7 @@
  * Il rifiuto è facile quanto l'accettazione e la scelta resta valida 6 mesi.
  */
 window.SDR_CONFIG = {
-  ga4Id: '',
+  ga4Id: 'G-J6GQMS4934', // accetta sia un ID GA4 (G-…) sia un contenitore Tag Manager (GTM-…)
   newsletterAction: 'https://e2afa678.sibforms.com/serve/MUIFAMuvw5n4Yi4jJvKrQvtekyEuPLVlX0ncbIoZSpWNrtwlCdSxMaOl7Rs3c1TSTL5BMvkT-4PlbTCnbXNxW1cDBHIt7z84Lx2bHg-2YHLFfHJ5w6fgCQNSpwavToisqHvBVos9yomOzDmp20EATsH-cN7ldOkdWMLQPI2OIdgiCw1YUwGzM02IUeVbU5NNqabWDh8jFHizPqNAyw==',
   newsletterEmailField: 'EMAIL',
   sponsors: {
@@ -86,11 +86,18 @@ window.SDR_CONFIG = {
   function loadAnalytics() {
     if (gaLoaded || !cfg.ga4Id) return;
     gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
     var s = document.createElement('script');
     s.async = true;
+    if (/^GTM-/.test(cfg.ga4Id)) {
+      // Contenitore Google Tag Manager: il tag GA4 e le sue impostazioni si gestiscono dentro GTM.
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.ga4Id);
+      document.head.appendChild(s);
+      return;
+    }
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4Id);
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     // GA4 non registra gli indirizzi IP; disattivo anche i segnali pubblicitari di Google
